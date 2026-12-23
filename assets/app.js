@@ -809,7 +809,7 @@
   if (goBooth) goBooth.addEventListener('click', function () { switchTab('booth'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   /* ---------------- Calendar ---------------- */
-  var EV_SHORT = ['SEOUL FOOD 2027', '사전등록 마감', '참관시간', '2개월 전', '1개월 전', '1주일 전', 'D-1', '철수 후', '참가신청 마감?', '설치·반입?'];
+  var EV_SHORT = ['SEOUL FOOD 2027', '사전등록 마감', '참관시간', '2개월 전', '1개월 전', '1주일 전', 'D-1', '철수 후', '참가신청 마감?', '어워즈 출품?', '설치·반입?'];
   var EV_KIND_LABEL = { official: '공식 확정', deadline: '공식 마감', info: '공식 정보', relative: '역산 참고', tbd: '확인 필요' };
   var EV_KIND_BADGE = { official: 'badge--blue', deadline: 'badge--mid', info: 'badge--gray', relative: 'badge--gray', tbd: 'badge--low' };
   var EVS = D.calendarEvents.map(function (e, i) { var o = {}; for (var k in e) o[k] = e[k]; o.short = EV_SHORT[i] || e.title; return o; });
