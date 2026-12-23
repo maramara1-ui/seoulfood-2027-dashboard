@@ -18,7 +18,8 @@ window.SF_DATA = {
 "kotraVisit": "https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14122&hl=KOR",
 "sfh": "https://www.seoulfoodnhotel.com/",
 "calendar": "https://calendar.google.com/calendar/embed?src=f29b5764853c70a1c468551029f9964616d620e6ddec5f871e7b575beebd3e89%40group.calendar.google.com&ctz=Asia%2FSeoul&hl=ko",
-"room": "https://chilkab.jandi.com/app/#!/room/36355798"
+"room": "https://chilkab.jandi.com/app/#!/room/36355798",
+"videoFolder": "https://drive.google.com/drive/folders/1Usq6fqmU4wPY-yN_yVVGtasdBqhD3O9c?usp=sharing"
 },
 "archive": [
 {
@@ -392,8 +393,9 @@ window.SF_DATA = {
 "size": 636776897,
 "batch": "3:41",
 "cat": "영상",
-"desc": "2026 회사소개영상 — 637MB (이지만 님 최종수정본 별도 요청됨)",
-"got": false
+"desc": "2026 회사소개영상 — 637MB (이지만 대리 최종수정본 2건은 2026-12-23 16:23 구글 드라이브 공유 — 아카이브 상단 ‘회사소개영상 최종수정본’ 참고)",
+"got": false,
+"link": "https://drive.google.com/drive/folders/1Usq6fqmU4wPY-yN_yVVGtasdBqhD3O9c?usp=sharing"
 },
 {
 "no": 35,
@@ -627,6 +629,36 @@ window.SF_DATA = {
 "got": true
 }
 ],
+"videoDrive": {
+"folderName": "공장소개영상_20261223",
+"folderId": "1Usq6fqmU4wPY-yN_yVVGtasdBqhD3O9c",
+"folderUrl": "https://drive.google.com/drive/folders/1Usq6fqmU4wPY-yN_yVVGtasdBqhD3O9c?usp=sharing",
+"sharedBy": "이지만 대리",
+"sharedRoom": "0.074. 서울푸드전시준비",
+"sharedAt": "2026-12-23 16:23",
+"checkedAt": "2026-12-23 16:45",
+"note": "이지만 대리님이 2026-12-23 16:23 잔디 0.074. 서울푸드전시준비 방에 올린 회사소개영상 최종수정본 구글 드라이브 폴더입니다. 폴더 안 파일 2건(한국어·영어 4K mp4)의 이름·용량·수정 시각을 드라이브 표시 그대로 옮겼고, 영상 파일은 내려받지 않았습니다. 공유 링크는 로그인 없이 파일 목록이 열립니다(2026-12-23 확인).",
+"files": [
+{
+"name": "칠갑농산_공장소개_한글_4K.mp4",
+"id": "19XSMqma1P6kxV6fTzVotZ3QwFwbnApYN",
+"size": 1556165101,
+"modified": "2026-12-23 16:22",
+"modifiedRaw": "2026-12-23T07:22:01.893Z",
+"lang": "한국어",
+"url": "https://drive.google.com/file/d/19XSMqma1P6kxV6fTzVotZ3QwFwbnApYN/view?usp=sharing"
+},
+{
+"name": "ChilKab_Factory_English_4K.mp4",
+"id": "1CQ5KbB-XMvB9-ysL8yc_I-mqw2kHGJsp",
+"size": 1546244962,
+"modified": "2026-12-23 16:23",
+"modifiedRaw": "2026-12-23T07:23:10.822Z",
+"lang": "영어",
+"url": "https://drive.google.com/file/d/1CQ5KbB-XMvB9-ysL8yc_I-mqw2kHGJsp/view?usp=sharing"
+}
+]
+},
 "archiveCats": [
 "전체",
 "문서·안내",

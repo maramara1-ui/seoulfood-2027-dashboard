@@ -408,7 +408,8 @@
     { no: '05', tag: '홍보물', title: 'POP·유인물·초청장 디자인 원본 확보', body: '카테고리 POP 6종 · 수출전용제품 세계지도(8개 권역) · 수출 인증 POP 2종 · 조리시간 1분 POP · 2026 신제품 스티커 · 킨텍스 유인물(앞·뒷면) · 모바일 초대장 · 나눔초대 매뉴얼 29p.' },
     { no: '06', tag: '비용', title: '2026 비용 원문 — 단체티 204,500원 · 전기 330,000원', body: '탑앤탑 단체티 견적(2026-06-05) 204,500원(VAT 포함): 카라티 7장 · 3XL 2장 · 전사 인쇄 · 퀵배송. KOTRA 견적서(2026-05-29): 24시간용 전기 5kW 330,000원, 잔금 2026-06-02까지.' },
     { no: '07', tag: '인력', title: '2026 인력 — 4일간 일자별 6~7명 + 판촉사원 2명', body: '6/9~6/12 일자별 담당자 6·7·6·6명 + 판촉사원 2명·일. 전시 준비 6/8 09:00 전원 · 철거 6/12 15:00 전원. 팀장 매일 참석 · 부서별 1~2명 지원 · 단체티 착용.' },
-    { no: '08', tag: '확인 필요', title: '2027 참가신청 마감·부스 배정·설치 일정은 공식 미공지', body: 'MICE365 기재 2027-02-15 참가신청 마감, 시공사 안내 6/5~7 설치·6/7 반입은 제3자 정보 — KOTRA 공식 페이지에서 확인 필요. 2026 체크리스트 31항목 완료일 0건 → 2027 담당·일정 재배정 필요.' }
+    { no: '08', tag: '확인 필요', title: '2027 참가신청 마감·부스 배정·설치 일정은 공식 미공지', body: 'MICE365 기재 2027-02-15 참가신청 마감, 시공사 안내 6/5~7 설치·6/7 반입은 제3자 정보 — KOTRA 공식 페이지에서 확인 필요. 2026 체크리스트 31항목 완료일 0건 → 2027 담당·일정 재배정 필요.' },
+    { no: '09', tag: '영상', title: '회사소개영상 최종수정본 2건 — 구글 드라이브 공유 (12-23 16:23)', body: '이지만 대리님이 잔디 0.074 방에 올린 폴더 ‘공장소개영상_20261223’ 안 2건: 칠갑농산_공장소개_한글_4K.mp4 (1.56GB) · ChilKab_Factory_English_4K.mp4 (1.55GB), 모두 4K mp4. 영상 파일은 대시보드에 올리지 않고 자료 아카이브의 드라이브 링크로 연결합니다.', href: D.links.videoFolder, hrefText: '드라이브 폴더 열기 ↗' }
   ];
   (function renderPoints() {
     var el = $('#pointsList');
@@ -417,7 +418,9 @@
       var alert = p.tag === '확인 필요' ? ' point--alert' : '';
       return '<article class="point' + alert + '">' +
         '<div class="point-head"><span class="point-no">' + esc(p.no) + '</span><span class="point-tag">' + esc(p.tag) + '</span></div>' +
-        '<h4>' + esc(p.title) + '</h4><p>' + esc(p.body) + '</p></article>';
+        '<h4>' + esc(p.title) + '</h4><p>' + esc(p.body) + '</p>' +
+        (p.href ? '<a class="cal-link point-link" href="' + esc(p.href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.hrefText || '열기 ↗') + '</a>' : '') +
+        '</article>';
     }).join('');
   })();
 
@@ -454,9 +457,44 @@
         '<span class="tag">' + esc(a.cat) + '</span>' +
         '<span class="tag">' + esc(fmtSize(a.size)) + '</span>' +
         '<span class="tag">file ' + esc(a.id) + '</span>' +
+        (a.link ? '<a class="cal-link arc-link" href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer">드라이브에서 보기 ↗</a>' : '') +
       '</div>' +
     '</article>';
   }
+
+  /* ---------------- 회사소개영상 최종수정본 (Google Drive) ---------------- */
+  (function renderVideoDrive() {
+    var el = $('#videoDrive');
+    var V = D.videoDrive;
+    if (!el || !V) return;
+    function sizeLabel(b) {
+      return (b / 1e9).toFixed(2) + 'GB (' + b.toLocaleString('en-US') + ' bytes)';
+    }
+    var cards = V.files.map(function (f) {
+      return '<a class="vd-file" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="vd-file-top">' +
+          '<span class="badge badge--gray">' + esc((f.ext || 'mp4').toUpperCase()) + '</span>' +
+          (f.lang ? '<span class="tag">' + esc(f.lang) + ' · 4K</span>' : '') +
+        '</span>' +
+        '<b class="vd-file-name">' + esc(f.name) + '</b>' +
+        '<span class="vd-file-meta">' + esc(sizeLabel(f.size)) + ' · ' + esc(f.modified) + ' 수정</span>' +
+        '<span class="vd-file-go">드라이브에서 보기 ↗</span>' +
+      '</a>';
+    }).join('');
+    el.innerHTML =
+      '<div class="vd-box">' +
+        '<div class="vd-head">' +
+          '<div class="vd-head-text">' +
+            '<span class="vd-kicker">FINAL CUT · GOOGLE DRIVE</span>' +
+            '<h3 class="vd-title">회사소개영상 최종수정본 <span class="vd-count">' + V.files.length + '건</span></h3>' +
+            '<p class="vd-sub">' + esc(V.sharedBy) + ' · 잔디 ' + esc(V.sharedRoom) + ' · ' + esc(V.sharedAt) + ' 공유 · 폴더 <b>' + esc(V.folderName) + '</b></p>' +
+          '</div>' +
+          '<a class="vd-open" href="' + esc(V.folderUrl) + '" target="_blank" rel="noopener noreferrer">드라이브 폴더 열기 ↗</a>' +
+        '</div>' +
+        '<div class="vd-files">' + cards + '</div>' +
+        '<p class="vd-note">' + esc(V.note) + ' 기준 확인 ' + esc(V.checkedAt) + '.</p>' +
+      '</div>';
+  })();
 
   function filterArchive() {
     var q = arcState.q.trim().toLowerCase();
